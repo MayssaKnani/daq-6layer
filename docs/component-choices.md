@@ -29,11 +29,9 @@ version stays possible later.
 
 - **No external precision reference is needed**: the ADC uses an internal one.
   The "precision reference" in the architecture is dropped (fewer parts, less area).
-- **A1 / A2 must be re-examined.** At gain 1 the input-referred noise is
-  estimated at several µVrms (about 7 µVrms at 4 kSPS, **[verify]** with Table 7-1),
-  which does not meet A1 (< 2 µVrms). Higher PGA gain lowers the input-referred noise
-  but reduces the input range. Proposal: keep A1 at gain 8 to 16 (range reduced
-  accordingly), and state the gain in the target.
+- **A1 / A2 were re-defined using datasheet Table 7-1.** At gain 1 and 4 kSPS
+  the noise is 5.35 µVrms, above the old A1 target. At gain 16 and 4 kSPS it is
+  1.82 µVrms, with a range of ±75 mV. See `specs.md` section 3.
 
 ## 2. Power chain
 
@@ -45,7 +43,9 @@ version stays possible later.
 | Digital LDO (optional) | 3.3 V directly from the buck | Saves one part | Ripple vs MCU tolerance |
 
 Notes:
-- The ADS131M02 analog supply is 3.3 V, so the analog LDO output is **3.3 V**.
+- The analog LDO output is set to **3.0 V**: the ADS131M02 noise figures are
+  specified with a 3.0 V analog supply, and a 3.3 V input leaves little headroom
+  for a 3.3 V output. **[verify]** LT3042 dropout at the real load current.
 - Choose the buck switching frequency so the ripple and its harmonics fall
   away from the ADC's useful band.
 
