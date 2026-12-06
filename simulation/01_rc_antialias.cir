@@ -1,0 +1,18 @@
+* DAQ-6L - Phase 2.1 - Differential RC input filter (starting values)
+* Differential source: V1 and V2 in antiphase, 0.5 V each -> 1 V differential
+* Plot: V(outp,outn) for the differential response
+*
+V1 inp_src 0 AC 0.5
+V2 inn_src 0 AC 0.5 0
+R1 inp_src outp 499
+R2 inn_src outn 499
+Cdiff outp outn 10n
+Ccm1 outp 0 1n
+Ccm2 outn 0 1.05n
+*
+* Only ONE analysis can be active at a time.
+* Step A (active): frequency response
+.ac dec 100 10 10Meg
+* Step B: noise of the filter (comment the .ac line above, uncomment this one)
+*.noise V(outp,outn) V1 dec 100 1 1Meg
+.end
